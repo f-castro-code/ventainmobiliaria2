@@ -1,0 +1,265 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    font-weight: 6px;
+    transition: all 0.2s ease;
+}
+
+#btnModoAdmin {
+    background-color: #3b82f6;
+    color: white;
+    padding: 8px 16px;
+}
+
+#btnModoAdmin:hover {
+    background-color: #1d4ed8;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.filtros-section {
+    background-color: white;
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto 0 auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filtro-control {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filtro-control label, .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.filtro-control input, .form-style input, .form-style textarea, .form-style select, .modal-content select, .modal-content input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #1e3a8a;
+}
+
+.grid-inmuebles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 18px;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.card-ubicacion {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-precio {
+    font-size: 18px;
+    font-weight: bold;
+    color: #10b981;
+}
+
+.btn-reserva {
+    background-color: #10b981;
+    color: white;
+    padding: 8px 14px;
+}
+
+.btn-reserva:hover {
+    background-color: #059669;
+}
+
+/* Formularios y Vistas */
+.oculto { display: none !important; }
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+    color: white;
+    padding: 8px 14px;
+}
+
+.form-style {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.btn-submit {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.btn-submit:hover {
+    background-color: #1d4ed8;
+}
+
+/* Modales */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px; top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #94a3b8;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+}
+.btn-edit { background-color: #f59e0b; color: white; padding: 6px 10px; flex: 1; font-size: 13px;}
+.btn-edit:hover { background-color: #d97706; }
+.btn-delete { background-color: #ef4444; color: white; padding: 6px 10px; flex: 1; font-size: 13px;}
+.btn-delete:hover { background-color: #b91c1c; }
+
+/* Miniaturas inferiores de la galería */
+#galeriaMiniaturas img {
+    width: 65px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+#galeriaMiniaturas img.activa {
+    border-color: #1e3a8a;
+    transform: scale(1.05);
+}
+
+/* Efectos de hover en botones de navegación */
+#modalGaleria button:hover {
+    background: #1e3a8a !important;
+    transform: translateY(-50%) scale(1.1) !important;
+}

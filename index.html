@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión y Reserva Inmobiliaria</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>📍 InmoSheets <span style="font-size: 12px; color:#cbd5e1;">2026</span></h1>
+            <button id="btnModoAdmin" onclick="toggleVistaAdmin()">Panel Administrador</button>
+        </div>
+    </header>
+
+    <section class="filtros-section" id="zonaFiltros">
+        <div class="filtro-control">
+            <label>Buscar Ubicación:</label>
+            <input type="text" id="filtroUbicacion" placeholder="Ej: Sopocachi, Equipetrol..." oninput="filtrarCatalogo()">
+        </div>
+        <div class="filtro-control">
+            <label>Precio Máximo (BOB):</label>
+            <input type="number" id="filtroPrecio" placeholder="Ej: 5000" oninput="filtrarCatalogo()">
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="vistaUsuarios">
+            <h2 class="section-title">Inmuebles Disponibles</h2>
+            <div class="grid-inmuebles" id="catalogoInmuebles"></div>
+        </section>
+
+        <section id="vistaAdmin" class="oculto">
+            <div class="admin-header">
+                <h2>Panel de Control: Añadir Inmueble</h2>
+                <button onclick="cerrarSesionAdmin()" class="btn-danger">Cerrar Sesión</button>
+            </div>
+            
+            <form id="formNuevoInmueble" class="form-style" onsubmit="crearPropiedad(event)">
+                <div class="form-group">
+                    <label>Título del Inmueble:</label>
+                    <input type="text" id="addTitulo" required placeholder="Hermoso departamento de 2 dormitorios">
+                </div>
+                <div class="form-group">
+                    <label>Descripción Completa:</label>
+                    <textarea id="addDescripcion" required placeholder="Detalla las características principales del inmueble..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ubicación / Zona:</label>
+                    <input type="text" id="addUbicacion" required placeholder="Zona Sur, La Paz">
+                </div>
+                <div class="form-group">
+                    <label>Precio Mensual / Total (BOB):</label>
+                    <input type="number" id="addPrecio" required placeholder="3200">
+                </div>
+
+                <div class="form-group">
+                    <label>Fotografías de la propiedad (Puedes seleccionar varias):</label>
+                    <input type="file" id="addImagen" accept="image/*" multiple required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tipo de Inmueble:</label>
+                    <select id="addTipo" required>
+                        <option value="Departamento">Departamento</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Local Comercial">Local Comercial</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado Inicial:</label>
+                    <select id="addEstado" required>
+                        <option value="Disponible">🟢 Disponible</option>
+                        <option value="Vendido">🔴 Vendido</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div>
+                        <label>Dormitorios:</label>
+                        <input type="number" id="addDormitorios" min="0" value="0" required>
+                    </div>
+                    <div>
+                        <label>Baños:</label>
+                        <input type="number" id="addBanos" min="0" value="0" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Subir y Registrar Propiedad</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="modalEditar" class="modal oculto">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-btn" onclick="cerrarModalEditar()">&times;</span>
+            <h3 style="color: #1e3a8a; margin-bottom: 15px;">Editar Inmueble</h3>
+            
+            <form id="formEditarInmueble" class="form-style" style="box-shadow: none; padding: 0;" onsubmit="guardarEdicion(event)">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="editImagenActual">
+                
+                <div class="form-group">
+                    <label>Título:</label>
+                    <input type="text" id="editTitulo" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <textarea id="editDescripcion" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ubicación:</label>
+                    <input type="text" id="editUbicacion" required>
+                </div>
+                <div class="form-group">
+                    <label>Precio:</label>
+                    <input type="number" id="editPrecio" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo:</label>
+                    <select id="editTipo" required>
+                        <option value="Departamento">Departamento</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Local Comercial">Local Comercial</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado:</label>
+                    <select id="editEstado" required>
+                        <option value="Disponible">🟢 Disponible</option>
+                        <option value="Vendido">🔴 Vendido</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div><label>Dormitorios:</label><input type="number" id="editDormitorios" required></div>
+                    <div><label>Baños:</label><input type="number" id="editBanos" required></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Reemplazar/Añadir Fotografías (Opcional, acepta varias):</label>
+                    <input type="file" id="editImagen" accept="image/*" multiple>
+                    <small style="color: #64748b; font-size: 12px;">Deja vacío si quieres conservar las imágenes actuales.</small>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: #f59e0b;">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalReserva" class="modal oculto">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <h3 id="modalTituloInmueble" style="color: #1e3a8a; margin-bottom: 5px;">Reservar Visita</h3>
+            <p id="modalDetallePrecio" style="font-weight: bold; color: #10b981; margin-bottom: 15px;"></p>
+            
+            <form id="formAgendaVisita" onsubmit="enviarReserva(event)">
+                <input type="hidden" id="reservaIdInmueble">
+                <div class="form-group">
+                    <label>Tu Nombre Completo:</label>
+                    <input type="text" id="reservaNombre" required placeholder="Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico:</label>
+                    <input type="email" id="reservaCorreo" required placeholder="ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Notas o Comentarios:</label>
+                    <textarea id="reservaNotas" placeholder="¿Tienes alguna duda o requerimiento especial?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono Celular (WhatsApp):</label>
+                    <input type="tel" id="reservaTelefono" required placeholder="71234567">
+                </div>
+                <div class="form-group">
+                    <label>Fecha de la Visita:</label>
+                    <input type="date" id="reservaFecha" required>
+                </div>
+                <div class="form-group">
+                    <label>Hora de la Cita:</label>
+                    <select id="reservaHora" required>
+                        <option value="">Selecciona un horario</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">14:00 PM</option>
+                        <option value="15:00">15:00 PM</option>
+                        <option value="16:00">16:00 PM</option>
+                        <option value="17:00">17:00 PM</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Confirmar y Agendar Visita</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalGaleria" class="modal oculto">
+        <div class="modal-content" style="max-width: 750px; text-align: center; position: relative; padding: 25px;">
+            <span class="close-btn" onclick="cerrarModalGaleria()">&times;</span>
+            <h3 id="galeriaTitulo" style="color: #1e3a8a; margin-bottom: 15px; font-size: 1.2rem;">Galería de Fotos</h3>
+            
+            <div style="width: 100%; height: 420px; display: flex; align-items: center; justify-content: center; background-color: #f8fafc; border-radius: 8px; overflow: hidden;">
+                <img id="imgAmpliada" src="" alt="Vista ampliada" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            </div>
+            
+            <button type="button" onclick="cambiarImagenGaleria(-1)" style="position: absolute; left: 35px; top: 50%; transform: translateY(-50%); background: rgba(30,58,138,0.8); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">❮</button>
+            <button type="button" onclick="cambiarImagenGaleria(1)" style="position: absolute; right: 35px; top: 50%; transform: translateY(-50%); background: rgba(30,58,138,0.8); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">❯</button>
+            
+            <div id="galeriaMiniaturas" style="display: flex; gap: 10px; justify-content: center; margin-top: 15px; overflow-x: auto; padding: 5px; max-width: 100%;"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
